@@ -27,10 +27,18 @@ export default function Chatbot() {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch('/api/health')
-      .then(r => r.json())
-      .then(d => setEnabled(!!d.chatEnabled))
-      .catch(() => setEnabled(false));
+    // Probe the chat endpoint directly; /api/health only exists on the Express dev server.
+    // We send a lightweight probe and treat 503 (no key) as disabled, anything else as enabled.
+    fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [] }),
+    })
+      .then(r => {
+        if (r.status === 503) setEnabled(false);
+        else setEnabled(true);
+      })
+      .catch(() => setEnabled(true)); // network hiccup — let the real call report it
   }, []);
 
   useEffect(() => {
