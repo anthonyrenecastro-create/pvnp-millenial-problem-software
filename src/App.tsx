@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BenchmarkSeries, HRMState, HieroObject, ProblemKind, Profile, SolveResult, WorkerOut } from './types';
 import { parseDimacs, parseTsp } from './problems';
+import Chatbot from './Chatbot';
 
 const SAT_SAMPLE = `c Small satisfiable example\np cnf 6 9\n1 2 -3 0\n-1 3 4 0\n2 -4 5 0\n-2 -5 6 0\n3 -5 -6 0\n-3 4 6 0\n1 -4 -6 0\n-1 -2 5 0\n2 3 6 0`;
 const TSP_SAMPLE = `NAME: HCC-DEMO\nTYPE: TSP\nDIMENSION: 9\nEDGE_WEIGHT_TYPE: EUC_2D\nNODE_COORD_SECTION\n1 10 10\n2 25 8\n3 40 14\n4 48 30\n5 39 47\n6 22 52\n7 8 40\n8 5 24\n9 26 28\nEOF`;
@@ -173,5 +174,6 @@ export default function App() {
 
     <section className="panel benchmark-panel"><div className="panel-title"><div><span className="kicker">Complexity laboratory</span><h2>Adversarial scaling suite</h2></div><span className="state-pill">empirical only</span></div><BenchmarkView data={benchmark}/></section>
     <footer>Goal: discover and formalize genuinely structure-preserving reductions. Success is measured by exactness, replayability, adversarial scaling, and eventually proof—not by a fast demo instance.</footer>
+    <Chatbot />
   </main>;
 }
